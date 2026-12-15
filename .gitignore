@@ -1,0 +1,7 @@
+*.pcap
+*.pcapng
+.env
+*.key
+*.pem
+loot/
+scans/

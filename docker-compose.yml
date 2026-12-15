@@ -1,0 +1,29 @@
+services:
+  kali:
+    image: seclab/kali:day2
+    container_name: kali
+    hostname: kali
+    stdin_open: true
+    tty: true
+    volumes:
+      - kali-root:/root
+    networks:
+      - default
+      - lab
+
+  juiceshop:
+    image: bkimminich/juice-shop
+    container_name: juiceshop
+    hostname: juiceshop
+    restart: unless-stopped
+    networks:
+      - lab
+
+networks:
+  lab:
+    name: seclab-net
+    external: true
+
+volumes:
+  kali-root:
+    external: true
