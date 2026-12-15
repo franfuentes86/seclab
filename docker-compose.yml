@@ -1,5 +1,6 @@
 services:
   kali:
+    build: .
     image: seclab/kali:day2
     container_name: kali
     hostname: kali
