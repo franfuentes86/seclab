@@ -20,3 +20,10 @@
 - Juice Shop: http://juiceshop:3000 from Kali only, no host ports, internet blocked
 - Routine: docker compose up -d / stop / start / exec kali bash / down
 - Free disk:   23G
+
+## Day 4 — 2026-12-17
+- Added DVWA (ghcr.io/digininja/dvwa) and MariaDB 10.11 to docker-compose.yml
+- dvwa on seclab-net + dvwa-backend; dvwa-db only on dvwa-backend (internal): Kali cannot reach the database
+- Passwords in .env (git-ignored), template in .env.example
+- Checked: no published ports on the host (docker compose ps, ss -tlnp)
+- DVWA default login admin / password, security level low

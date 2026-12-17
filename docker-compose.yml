@@ -20,11 +20,46 @@ services:
     networks:
       - lab
 
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    container_name: dvwa
+    hostname: dvwa
+    restart: unless-stopped
+    environment:
+      DB_SERVER: dvwa-db
+      DB_DATABASE: dvwa
+      DB_USER: dvwa
+      DB_PASSWORD: ${DVWA_DB_PASSWORD:?set it in .env}
+      DEFAULT_SECURITY_LEVEL: low
+    depends_on:
+      - dvwa-db
+    networks:
+      - lab
+      - dvwa-backend
+
+  dvwa-db:
+    image: mariadb:10.11
+    container_name: dvwa-db
+    hostname: dvwa-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DVWA_DB_ROOT_PASSWORD:?set it in .env}
+      MARIADB_DATABASE: dvwa
+      MARIADB_USER: dvwa
+      MARIADB_PASSWORD: ${DVWA_DB_PASSWORD:?set it in .env}
+    volumes:
+      - dvwa-db-data:/var/lib/mysql
+    networks:
+      - dvwa-backend
+
 networks:
   lab:
     name: seclab-net
     external: true
+  dvwa-backend:
+    internal: true
 
 volumes:
   kali-root:
     external: true
+  dvwa-db-data:

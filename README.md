@@ -106,3 +106,4 @@ Day-by-day notes are in [NOTES.md](NOTES.md).
 | 1 | Isolated lab network and Kali container |
 | 2 | Slim Kali image built from a Dockerfile |
 | 3 | Kali + OWASP Juice Shop with Docker Compose |
+| 4 | DVWA + MariaDB on a private back-end network |
