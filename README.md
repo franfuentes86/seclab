@@ -93,6 +93,8 @@ docker compose down            # remove containers (image, volume and network ar
 
 ## Rules of engagement
 
+Full rules: [RULES.md](RULES.md). Reset the targets to a clean state with `./scripts/reset.sh`.
+
 - Only test containers in this lab or platforms that explicitly allow it (e.g. TryHackMe, Hack The Box).
 - Never point these tools at systems you don't own or have written permission to test.
 - Keep credentials, captures and scan output out of Git (see `.gitignore`).
@@ -107,3 +109,4 @@ Day-by-day notes are in [NOTES.md](NOTES.md).
 | 2 | Slim Kali image built from a Dockerfile |
 | 3 | Kali + OWASP Juice Shop with Docker Compose |
 | 4 | DVWA + MariaDB on a private back-end network |
+| 5 | Rules of engagement and a reset script |

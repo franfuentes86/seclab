@@ -27,3 +27,8 @@
 - Passwords in .env (git-ignored), template in .env.example
 - Checked: no published ports on the host (docker compose ps, ss -tlnp)
 - DVWA default login admin / password, security level low
+
+## Day 5 — 2026-12-17
+- Wrote RULES.md: scope (seclab-net 172.30.0.0/24, own lab, permitted platforms), out of scope, working rules, stop conditions
+- Added scripts/reset.sh: resets juiceshop, dvwa and dvwa-db (erases DVWA's database), then checks targets and isolation
+- Kali, kali-root and seclab-net are never touched by the reset
